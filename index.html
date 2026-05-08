@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>$FAUCET — The Volume Faucet</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain"></div>
+
+  <header class="nav">
+    <div class="logo">
+      <img class="logo-mark" src="logo.png" alt="$FAUCET" />
+      <span class="logo-text">$FAUCET</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#submit">Submit CA</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-ghost" href="#submit">Drop a CA →</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">THE VOLUME FAUCET</p>
+          <h1>
+            Drip. <span class="muted">Drip.</span> <span class="invert">Pump.</span>
+          </h1>
+          <p class="lede">
+            $FAUCET pipes <strong>100% of creator fees</strong> straight back into the community.
+            Every <strong>5 minutes</strong>, we ape into a pump.fun token chosen from the drop box.
+            The water keeps running. The volume keeps flowing.
+          </p>
+          <div class="cta-row">
+            <a href="#submit" class="btn btn-primary">Submit a Token CA</a>
+            <a href="#how" class="btn btn-secondary">How the tap works</a>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-num" id="nextDrip">--:--</div>
+              <div class="stat-label">Next Drip</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">5m</div>
+              <div class="stat-label">Cycle</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">100%</div>
+              <div class="stat-label">Fees Aped</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="logo-stage">
+            <img src="logo.png" alt="$FAUCET logo" class="logo-hero" />
+            <div class="drip-stack">
+              <span class="drop d1"></span>
+              <span class="drop d2"></span>
+              <span class="drop d3"></span>
+            </div>
+            <div class="puddle"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <h2>How the faucet works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3>You drop a CA</h3>
+          <p>Submit a pump.fun contract address through the drop box below. Anyone can submit.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3>The faucet drips</h3>
+          <p>Every 5 minutes, the faucet picks a CA from the queue and rotates the spout.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3>100% of creator fees ape in</h3>
+          <p>All accumulated $FAUCET creator fees are market-bought into that token. No skim. No team cut.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <h3>Volume. Charts. Repeat.</h3>
+          <p>The tap never closes. The next drip is always 5 minutes away.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="submit" class="section section-invert">
+      <div class="submit-wrap">
+        <div>
+          <p class="eyebrow light">DROP BOX</p>
+          <h2 class="light">Submit a pump.fun CA</h2>
+          <p class="lede light">
+            Paste a Solana / pump.fun contract address. It enters the queue for the next 5-minute drip.
+            One submission per cycle. Be early. Be loud.
+          </p>
+        </div>
+        <form class="drop-form" id="dropForm" autocomplete="off">
+          <label for="ca">Contract Address</label>
+          <input id="ca" name="ca" type="text" placeholder="e.g. 7xKXtg2C...pump" required />
+
+          <button type="submit" class="btn btn-primary btn-block">Drop into the Faucet</button>
+          <p class="form-hint">Submissions are public. The faucet is autonomous and impartial.</p>
+        </form>
+      </div>
+
+      <div class="queue">
+        <h3 class="light">Live drop queue</h3>
+        <ul id="queueList" class="queue-list"></ul>
+      </div>
+    </section>
+
+    <section id="schedule" class="section">
+      <h2>The 5-minute schedule</h2>
+      <p class="lede">
+        Every 300 seconds, on the dot. The faucet is dumb on purpose — no favorites, no rugs, no rules
+        beyond the timer. Whatever's in the queue gets the drip.
+      </p>
+      <div class="ticker">
+        <div class="ticker-row">
+          <span>:00</span><span>•</span><span>DRIP</span><span>•</span>
+          <span>:05</span><span>•</span><span>DRIP</span><span>•</span>
+          <span>:10</span><span>•</span><span>DRIP</span><span>•</span>
+          <span>:15</span><span>•</span><span>DRIP</span><span>•</span>
+          <span>:20</span><span>•</span><span>DRIP</span><span>•</span>
+          <span>:25</span><span>•</span><span>DRIP</span><span>•</span>
+          <span>:30</span><span>•</span><span>DRIP</span><span>•</span>
+          <span>:35</span><span>•</span><span>DRIP</span><span>•</span>
+          <span>:40</span><span>•</span><span>DRIP</span><span>•</span>
+          <span>:45</span><span>•</span><span>DRIP</span><span>•</span>
+          <span>:50</span><span>•</span><span>DRIP</span><span>•</span>
+          <span>:55</span><span>•</span><span>DRIP</span><span>•</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <h2>FAQ</h2>
+      <details>
+        <summary>What is $FAUCET?</summary>
+        <p>$FAUCET is a pump.fun-native token that uses 100% of its creator fees to buy other pump.fun tokens submitted by the community. Every 5 minutes, the faucet drips.</p>
+      </details>
+      <details>
+        <summary>How do you pick which CA to ape?</summary>
+        <p>From the drop queue. The selection method is intentionally simple and transparent — see the schedule above.</p>
+      </details>
+      <details>
+        <summary>Do you take a cut?</summary>
+        <p>No. 100% of creator fees go to buying community-submitted tokens. The faucet is the product.</p>
+      </details>
+      <details>
+        <summary>Can I submit my own token?</summary>
+        <p>Yes. That's literally the whole idea. Drop your CA in the box.</p>
+      </details>
+      <details>
+        <summary>Is this financial advice?</summary>
+        <p>Absolutely not. It's a faucet on the internet that buys memecoins every 5 minutes. Use at your own risk.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="logo">
+        <img class="logo-mark" src="logo.png" alt="$FAUCET" />
+        <span class="logo-text">$FAUCET</span>
+      </div>
+      <p class="footer-text">The Volume Faucet · 100% creator fees aped · Every 5 minutes · Forever</p>
+      <div class="socials">
+        <a href="#">X</a>
+        <a href="#">Telegram</a>
+        <a href="#">pump.fun</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
