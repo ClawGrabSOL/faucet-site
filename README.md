@@ -1,14 +1,20 @@
-# $FAUCET — The Volume Faucet
+# SOL Hydrant — The Solana Faucet, but it's a Hydrant
 
-A static black & white site for **$FAUCET**, a pump.fun token that takes **100% of its creator fees** and apes them into community-submitted pump.fun tokens **every 5 minutes**.
+A static black & white site for **The Solana Hydrant** — click the hydrant to claim a small drop
+of SOL straight to your wallet.
+
+This was reskinned from the original SOL faucet copy at
+[ogsolfaucet.vercel.app](https://ogsolfaucet.vercel.app/) — same idea, but the tap is a
+fire-hydrant-shaped button you literally click to crack open.
 
 ## What's in the site
 
-- **Hero** with the $FAUCET logo, animated drip + puddle, and a live countdown to the next 5-minute drip.
-- **How it works** — 4-step explainer.
-- **Drop box** — paste a pump.fun contract address to add it to the local queue.
-- **Schedule** — scrolling marquee showing the 5-minute cadence.
-- **FAQ** — the usual disclaimers + mechanics.
+- **Hero** with the hydrant, animated water drips + puddle, and a refill countdown.
+- **Claim** section — captcha + Solana address input + a big clickable hydrant button.
+- **What is Solana?** — short blurb.
+- **Get a Wallet** — 4-step guide (install wallet → copy address → captcha → click hydrant).
+- **Donate** — donation address `5zdNjzTdVKg7HdXKfHSR9aJ1vinUbDWHrTAb6WSgJNhn` with copy button.
+- **What's the catch?** — the original "no catch" sign-off.
 
 ## Run locally
 
@@ -22,11 +28,21 @@ python -m http.server 8765
 ## Files
 
 - `index.html` — markup
-- `styles.css` — black & white theme
-- `script.js` — drop-box form, localStorage queue, countdown
-- `logo.png` — main logo
+- `styles.css` — black/white + hydrant red theme + hydrant animations
+- `script.js` — captcha, claim handler, hydrant burst animation, address copy, refill timer
+- `hydrant.jpg` — the hydrant (used in nav, hero, and the claim button)
+- `logo.png` — legacy logo (kept around)
 - `favicon-32.png`, `favicon-64.png`, `apple-touch-icon.png` — favicons
+
+## Notes
+
+This is a **static** site. There is no backend dispensing SOL — the "claim" stores the address
+in `localStorage` and plays an animation. To actually pay out, wire `handleClaim()` in
+`script.js` to your faucet backend / Solana RPC.
+
+The donation address `5zdNjzTdVKg7HdXKfHSR9aJ1vinUbDWHrTAb6WSgJNhn` is hard-coded in
+`index.html` and in the `DONATION_ADDR` constant in `script.js`.
 
 ## Disclaimer
 
-Not financial advice. It's a faucet on the internet that buys memecoins every 5 minutes.
+Not financial advice. It's a hydrant on the internet.

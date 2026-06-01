@@ -1,60 +1,10 @@
-// $FAUCET — drop box + countdown
+// SOL HYDRANT — captcha + claim + countdown + copy
 (function () {
-  const STORAGE_KEY = 'faucet_queue_v1';
-  const CYCLE_MS = 5 * 60 * 1000; // 5 minutes
+  const STORAGE_KEY = 'hydrant_claims_v1';
+  const CYCLE_MS = 5 * 60 * 1000; // refill every 5 minutes (visual)
+  const DONATION_ADDR = '5zdNjzTdVKg7HdXKfHSR9aJ1vinUbDWHrTAb6WSgJNhn';
 
-  function loadQueue() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    } catch (_) {
-      return [];
-    }
-  }
-  function saveQueue(q) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(q.slice(-25)));
-  }
-
-  function shortCa(ca) {
-    if (!ca) return '';
-    if (ca.length <= 14) return ca;
-    return ca.slice(0, 6) + '…' + ca.slice(-6);
-  }
-
-  function timeAgo(ts) {
-    const s = Math.max(0, Math.floor((Date.now() - ts) / 1000));
-    if (s < 60) return s + 's ago';
-    const m = Math.floor(s / 60);
-    if (m < 60) return m + 'm ago';
-    const h = Math.floor(m / 60);
-    return h + 'h ago';
-  }
-
-  function renderQueue() {
-    const list = document.getElementById('queueList');
-    if (!list) return;
-    const q = loadQueue();
-    if (q.length === 0) {
-      list.innerHTML = '<li class="queue-empty">No CAs dropped yet. Be the first to fill the faucet.</li>';
-      return;
-    }
-    list.innerHTML = '';
-    [...q].reverse().forEach((entry, idx) => {
-      const li = document.createElement('li');
-      const num = String(q.length - idx).padStart(2, '0');
-      li.innerHTML =
-        '<span class="q-idx">#' + num + '</span>' +
-        '<span class="q-ca">' + escapeHtml(shortCa(entry.ca)) + '</span>' +
-        '<span class="q-time">' + timeAgo(entry.ts) + '</span>';
-      list.appendChild(li);
-    });
-  }
-
-  function escapeHtml(s) {
-    return String(s || '').replace(/[&<>"']/g, function (c) {
-      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
-    });
-  }
-
+  // ---------- helpers ----------
   function showToast(text) {
     let el = document.querySelector('.toast');
     if (!el) {
@@ -65,29 +15,117 @@
     el.textContent = text;
     el.classList.add('show');
     clearTimeout(el._t);
-    el._t = setTimeout(() => el.classList.remove('show'), 2200);
+    el._t = setTimeout(() => el.classList.remove('show'), 2400);
   }
 
-  // Submit handler
-  const form = document.getElementById('dropForm');
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const ca = document.getElementById('ca').value.trim();
-      if (!ca || ca.length < 16) {
-        showToast('Please paste a valid contract address.');
-        return;
-      }
-      const q = loadQueue();
-      q.push({ ca, ts: Date.now() });
-      saveQueue(q);
-      form.reset();
-      renderQueue();
-      showToast('CA dropped into the faucet ✓');
-    });
+  function loadClaims() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+    catch (_) { return []; }
+  }
+  function saveClaims(arr) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr.slice(-50)));
   }
 
-  // Countdown to next 5-minute drip (aligned to wall clock)
+  // Loose check for a Solana address (base58, 32–44 chars, no 0OIl)
+  function looksLikeSolAddress(s) {
+    if (!s) return false;
+    s = s.trim();
+    if (s.length < 32 || s.length > 44) return false;
+    return /^[1-9A-HJ-NP-Za-km-z]+$/.test(s);
+  }
+
+  // ---------- captcha ----------
+  let captchaAnswer = 0;
+  function newCaptcha() {
+    const a = 1 + Math.floor(Math.random() * 9);
+    const b = 1 + Math.floor(Math.random() * 9);
+    captchaAnswer = a + b;
+    const q = document.getElementById('captchaQ');
+    if (q) q.textContent = a + ' + ' + b;
+    const inp = document.getElementById('captcha');
+    if (inp) inp.value = '';
+  }
+
+  // ---------- claim ----------
+  function handleClaim() {
+    const captchaInput = document.getElementById('captcha');
+    const addrInput = document.getElementById('address');
+    if (!captchaInput || !addrInput) return;
+
+    const given = parseInt(captchaInput.value, 10);
+    if (isNaN(given) || given !== captchaAnswer) {
+      showToast('Captcha is wrong. Try again.');
+      newCaptcha();
+      shakeHydrant();
+      return;
+    }
+
+    const addr = addrInput.value.trim();
+    if (!looksLikeSolAddress(addr)) {
+      showToast('That doesn\u2019t look like a Solana address.');
+      shakeHydrant();
+      return;
+    }
+
+    // Local-only "claim" record — there's no server, this is a static site.
+    const claims = loadClaims();
+    claims.push({ addr, ts: Date.now() });
+    saveClaims(claims);
+
+    crackHydrant();
+    showToast('Hydrant cracked \u2014 0.001 SOL queued for ' + shortAddr(addr));
+    newCaptcha();
+    addrInput.value = '';
+  }
+
+  function shortAddr(a) {
+    if (!a || a.length <= 12) return a;
+    return a.slice(0, 5) + '\u2026' + a.slice(-4);
+  }
+
+  // ---------- hydrant animation ----------
+  function crackHydrant() {
+    const stage = document.querySelector('.hydrant-stage');
+    const btn = document.getElementById('hydrantBtn');
+    if (stage) {
+      stage.classList.remove('cracking');
+      // force reflow so the animation can replay
+      void stage.offsetWidth;
+      stage.classList.add('cracking');
+      setTimeout(() => stage.classList.remove('cracking'), 2400);
+    }
+    if (btn) {
+      btn.classList.remove('cracking');
+      void btn.offsetWidth;
+      btn.classList.add('cracking');
+      setTimeout(() => btn.classList.remove('cracking'), 2400);
+    }
+    spawnGusher();
+  }
+  function shakeHydrant() {
+    const stage = document.querySelector('.hydrant-stage');
+    if (!stage) return;
+    stage.classList.remove('shake');
+    void stage.offsetWidth;
+    stage.classList.add('shake');
+    setTimeout(() => stage.classList.remove('shake'), 500);
+  }
+  function spawnGusher() {
+    const stage = document.querySelector('.hydrant-stage');
+    if (!stage) return;
+    for (let i = 0; i < 14; i++) {
+      const d = document.createElement('span');
+      d.className = 'gush';
+      d.style.left = (45 + Math.random() * 10) + '%';
+      d.style.animationDelay = (Math.random() * 0.4) + 's';
+      d.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+      d.style.setProperty('--dy', (60 + Math.random() * 80) + 'px');
+      stage.appendChild(d);
+      setTimeout(() => d.remove(), 1800);
+    }
+  }
+
+  // ---------- countdown (visual refill timer) ----------
   function updateCountdown() {
     const el = document.getElementById('nextDrip');
     if (!el) return;
@@ -99,12 +137,56 @@
     const total = ms <= 0 ? CYCLE_MS : ms;
     const m = Math.floor(total / 60000);
     const s = Math.floor((total % 60000) / 1000);
-    el.textContent =
-      String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    el.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
   }
 
-  renderQueue();
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
-  setInterval(renderQueue, 30000); // refresh "time ago"
+  // ---------- copy donation address ----------
+  function setupCopy() {
+    const btn = document.getElementById('copyAddrBtn');
+    if (!btn) return;
+    btn.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-copy') || DONATION_ADDR;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Donation address copied');
+      } catch (_) {
+        // fallback
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('Donation address copied'); }
+        catch (e) { showToast('Copy failed — copy it manually'); }
+        ta.remove();
+      }
+    });
+  }
+
+  // ---------- wire up ----------
+  document.addEventListener('DOMContentLoaded', () => {
+    newCaptcha();
+    setupCopy();
+
+    const btn = document.getElementById('hydrantBtn');
+    if (btn) btn.addEventListener('click', handleClaim);
+
+    const heroHydrant = document.getElementById('hydrantHero');
+    if (heroHydrant) {
+      heroHydrant.addEventListener('click', () => {
+        const claim = document.getElementById('claim');
+        if (claim) claim.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    const form = document.getElementById('claimForm');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleClaim();
+      });
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  });
 })();
