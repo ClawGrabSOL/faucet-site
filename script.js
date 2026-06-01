@@ -2,7 +2,7 @@
 (function () {
   const STORAGE_KEY = 'hydrant_claims_v1';
   const CYCLE_MS = 5 * 60 * 1000; // refill every 5 minutes (visual)
-  const DONATION_ADDR = '5zdNjzTdVKg7HdXKfHSR9aJ1vinUbDWHrTAb6WSgJNhn';
+  const DONATION_ADDR = '3uTjt1xLhrCjvrinuyBeMxFsAtKjNaX6xSHJH68ZJNiy';
 
   // ---------- helpers ----------
   function showToast(text) {

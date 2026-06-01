@@ -13,7 +13,7 @@ fire-hydrant-shaped button you literally click to crack open.
 - **Claim** section — captcha + Solana address input + a big clickable hydrant button.
 - **What is Solana?** — short blurb.
 - **Get a Wallet** — 4-step guide (install wallet → copy address → captcha → click hydrant).
-- **Donate** — donation address `5zdNjzTdVKg7HdXKfHSR9aJ1vinUbDWHrTAb6WSgJNhn` with copy button.
+- **Donate** — donation address `3uTjt1xLhrCjvrinuyBeMxFsAtKjNaX6xSHJH68ZJNiy` with copy button.
 - **What's the catch?** — the original "no catch" sign-off.
 
 ## Run locally
@@ -40,7 +40,7 @@ This is a **static** site. There is no backend dispensing SOL — the "claim" st
 in `localStorage` and plays an animation. To actually pay out, wire `handleClaim()` in
 `script.js` to your faucet backend / Solana RPC.
 
-The donation address `5zdNjzTdVKg7HdXKfHSR9aJ1vinUbDWHrTAb6WSgJNhn` is hard-coded in
+The donation address `3uTjt1xLhrCjvrinuyBeMxFsAtKjNaX6xSHJH68ZJNiy` is hard-coded in
 `index.html` and in the `DONATION_ADDR` constant in `script.js`.
 
 ## Disclaimer
