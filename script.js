@@ -1,7 +1,7 @@
-// SOL HYDRANT — captcha + claim + countdown + copy
+// USDC HYDRANT — captcha + claim + countdown + copy
 (function () {
-  const STORAGE_KEY = 'hydrant_claims_v1';
-  const CYCLE_MS = 5 * 60 * 1000; // refill every 5 minutes (visual)
+  const STORAGE_KEY = 'usdc_hydrant_claims_v1';
+  const CYCLE_MS = 30 * 60 * 1000; // refill every 30 minutes (visual)
   const DONATION_ADDR = '3uTjt1xLhrCjvrinuyBeMxFsAtKjNaX6xSHJH68ZJNiy';
 
   // ---------- helpers ----------
@@ -73,7 +73,7 @@
     saveClaims(claims);
 
     crackHydrant();
-    showToast('Hydrant cracked \u2014 0.001 SOL queued for ' + shortAddr(addr));
+    showToast('Hydrant cracked \u2014 $5 USDC queued for ' + shortAddr(addr));
     newCaptcha();
     addrInput.value = '';
   }
@@ -125,13 +125,14 @@
     }
   }
 
-  // ---------- countdown (visual refill timer) ----------
+  // ---------- countdown (visual refill timer, 30-min cycle) ----------
   function updateCountdown() {
     const el = document.getElementById('nextDrip');
     if (!el) return;
     const now = new Date();
+    const minsIntoCycle = now.getMinutes() % 30;
     const ms =
-      (5 - (now.getMinutes() % 5)) * 60 * 1000 -
+      (30 - minsIntoCycle) * 60 * 1000 -
       now.getSeconds() * 1000 -
       now.getMilliseconds();
     const total = ms <= 0 ? CYCLE_MS : ms;

@@ -6,9 +6,9 @@
   --line: #000000;
   --invert-bg: #000000;
   --invert-fg: #ffffff;
-  --accent: #e1251b;        /* hydrant red */
-  --accent-dark: #b21a12;
-  --water: #2aa7ff;         /* SOL blue-ish water */
+  --accent: #2775ca;        /* USDC blue */
+  --accent-dark: #1a5996;
+  --water: #6cb8ff;         /* lighter water tint */
   --soft: #f4f4f4;
   --radius: 0px;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -463,10 +463,11 @@ h1 .invert {
   text-transform: uppercase;
   transition: transform 100ms ease, box-shadow 120ms ease, background 120ms ease;
 }
+/* keep .hydrant-button hover tint readable on USDC blue */
 .hydrant-button:hover {
   transform: translate(-3px, -3px);
   box-shadow: 6px 6px 0 var(--accent);
-  background: #fff5f4;
+  background: #eef5fc;
 }
 .hydrant-button:active {
   transform: translate(2px, 2px);

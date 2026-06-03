@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>The Solana Hydrant — Free SOL</title>
-<meta name="description" content="Click the hydrant. Claim free SOL. The Solana Hydrant gives away small drops of SOL to anyone with a wallet." />
+<title>The USDC Hydrant — Free USDC</title>
+<meta name="description" content="Click the hydrant. Claim free USDC. The USDC Hydrant gives away $5 USDC every 30 minutes to anyone with a wallet." />
 <link rel="icon" href="favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png" />
@@ -16,12 +16,12 @@
 
   <header class="nav">
     <div class="logo">
-      <img class="logo-mark" src="hydrant.jpg" alt="Solana Hydrant" />
-      <span class="logo-text">SOL HYDRANT</span>
+      <img class="logo-mark" src="hydrant.jpg" alt="USDC Hydrant" />
+      <span class="logo-text">USDC HYDRANT</span>
     </div>
     <nav class="nav-links">
       <a href="#claim">Claim</a>
-      <a href="#what">What is Solana?</a>
+      <a href="#what">What is USDC?</a>
       <a href="#wallet">Get a Wallet</a>
       <a href="#donate">Donate</a>
     </nav>
@@ -32,38 +32,38 @@
     <section class="hero">
       <div class="hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow">THE SOLANA HYDRANT</p>
+          <p class="eyebrow">THE USDC HYDRANT</p>
           <h1>
             Crack the <span class="invert">hydrant.</span><br/>
-            <span class="muted">Free SOL flows out.</span>
+            <span class="muted">Free USDC flows out.</span>
           </h1>
           <p class="lede">
-            This is the <strong>Solana Hydrant</strong> — a public tap for SOL. Solve the captcha,
-            paste your Solana address, and <strong>click the hydrant</strong> to claim a small
-            drop straight to your wallet. No signup. No nonsense. Just water.
+            This is the <strong>USDC Hydrant</strong> — a public tap for stablecoin. Solve the captcha,
+            paste your Solana address, and <strong>click the hydrant</strong> to claim
+            $5 USDC straight to your wallet. No signup. No nonsense. Just water.
           </p>
           <div class="cta-row">
-            <a href="#claim" class="btn btn-primary">Claim free SOL</a>
-            <a href="#what" class="btn btn-secondary">What is Solana?</a>
+            <a href="#claim" class="btn btn-primary">Claim $5 USDC</a>
+            <a href="#what" class="btn btn-secondary">What is USDC?</a>
           </div>
           <div class="stats">
             <div class="stat">
-              <div class="stat-num">0.001</div>
-              <div class="stat-label">SOL per claim</div>
+              <div class="stat-num">$5</div>
+              <div class="stat-label">USDC per claim</div>
             </div>
             <div class="stat">
               <div class="stat-num" id="nextDrip">--:--</div>
               <div class="stat-label">Next refill</div>
             </div>
             <div class="stat">
-              <div class="stat-num">1</div>
-              <div class="stat-label">Click to claim</div>
+              <div class="stat-num">30m</div>
+              <div class="stat-label">Cooldown</div>
             </div>
           </div>
         </div>
         <div class="hero-art">
           <div class="hydrant-stage">
-            <img src="hydrant.jpg" alt="Solana Hydrant" class="hydrant-hero" id="hydrantHero" />
+            <img src="hydrant.jpg" alt="USDC Hydrant" class="hydrant-hero" id="hydrantHero" />
             <div class="drip-stack">
               <span class="drop d1"></span>
               <span class="drop d2"></span>
@@ -79,15 +79,15 @@
       <div class="submit-wrap">
         <div>
           <p class="eyebrow light">THE TAP</p>
-          <h2 class="light">Claim SOL from the Hydrant</h2>
+          <h2 class="light">Claim USDC from the Hydrant</h2>
           <p class="lede light">
-            I'm giving away <strong>0.001 SOL</strong> per visitor. Solve the &ldquo;captcha,&rdquo;
-            drop your Solana receiving address in the box, then <strong>click the hydrant</strong>
-            to crack it open. The water runs while there's SOL in the pipes.
+            I'm giving away <strong>$5 USDC</strong> per visitor, every <strong>30 minutes</strong>.
+            Solve the &ldquo;captcha,&rdquo; drop your Solana receiving address in the box, then
+            <strong>click the hydrant</strong> to crack it open. The water runs while there's USDC in the pipes.
           </p>
           <ul class="bullets light">
-            <li>One claim per visit.</li>
-            <li>SOL arrives within a few minutes when the hydrant is full.</li>
+            <li>One claim every 30 minutes per wallet.</li>
+            <li>USDC arrives within a few minutes when the hydrant is full.</li>
             <li>No wallet connect. No signature. Just an address.</li>
           </ul>
         </div>
@@ -113,33 +113,36 @@
             <span class="hydrant-button-sub">↓ crack it open ↓</span>
           </button>
 
-          <p class="form-hint">Public faucet. Be patient — the hydrant refills on a timer.</p>
+          <p class="form-hint">Public faucet. Be patient — the hydrant refills every 30 minutes.</p>
         </form>
       </div>
     </section>
 
     <section id="what" class="section">
-      <h2>What is Solana?</h2>
+      <h2>What is USDC?</h2>
       <p class="lede">
-        Solana is a high-performance blockchain. It's fast, cheap, and used by millions of people
-        worldwide. Visit the <a class="inline-link" href="https://solana.com" target="_blank" rel="noopener">Solana.com</a>
-        website for all the geeky details.
+        USDC is a regulated dollar stablecoin issued by Circle. One USDC equals one US dollar, backed
+        1:1 by short-dated US Treasuries and cash held at regulated financial institutions. It runs
+        on Solana, Ethereum, Base, and a dozen other chains. Visit
+        <a class="inline-link" href="https://www.circle.com/usdc" target="_blank" rel="noopener">circle.com/usdc</a>
+        for the full breakdown.
       </p>
     </section>
 
     <section id="wallet" class="section section-soft">
-      <h2>How do I get a Solana receiving address?</h2>
+      <h2>How do I get a USDC receiving address?</h2>
       <p class="lede">
-        Download and install a wallet like
+        Download a Solana wallet like
         <a class="inline-link" href="https://phantom.app" target="_blank" rel="noopener">Phantom</a>.
-        Your wallet address will be shown at the top — it's a long string starting with a letter.
-        Paste it into the box above, click the hydrant, and you're done.
+        Your wallet address will be shown at the top — it's a long string starting with a letter or number.
+        Paste it into the box above, click the hydrant, and you're done. The $5 USDC will land in your
+        Solana wallet, no setup required — Phantom auto-detects new SPL tokens.
       </p>
       <div class="steps">
         <div class="step">
           <div class="step-num">01</div>
           <h3>Install a wallet</h3>
-          <p>Phantom, Solflare, Backpack — pick your favorite. They're all free.</p>
+          <p>Phantom, Solflare, Backpack — pick your favorite. They're all free and they all hold USDC.</p>
         </div>
         <div class="step">
           <div class="step-num">02</div>
@@ -154,33 +157,34 @@
         <div class="step">
           <div class="step-num">04</div>
           <h3>Click the hydrant</h3>
-          <p>The water flows. SOL lands in your wallet. Welcome to Solana.</p>
+          <p>The water flows. $5 USDC lands in your wallet. Welcome to stablecoins.</p>
         </div>
       </div>
     </section>
 
     <section id="donate" class="section">
-      <h2>I've got SOL — how can I help?</h2>
+      <h2>I've got USDC — how can I help?</h2>
       <p class="lede">
-        Send SOL to the hydrant and it'll be given away to the next visitors. It may take up to
-        30 minutes for your donation to be added to the amount available.
+        Send USDC (on Solana) to the hydrant and it'll be given away to the next visitors. It may take
+        up to 30 minutes for your donation to be added to the amount available.
       </p>
 
       <div class="donate-card">
-        <div class="donate-label">Hydrant donation address</div>
+        <div class="donate-label">Hydrant donation address (Solana / SPL USDC)</div>
         <div class="donate-row">
           <code class="donate-addr" id="donateAddr">3uTjt1xLhrCjvrinuyBeMxFsAtKjNaX6xSHJH68ZJNiy</code>
           <button type="button" class="btn btn-secondary btn-copy" id="copyAddrBtn" data-copy="3uTjt1xLhrCjvrinuyBeMxFsAtKjNaX6xSHJH68ZJNiy">Copy</button>
         </div>
-        <p class="form-hint left">Send any amount of SOL. Every drop keeps the hydrant flowing.</p>
+        <p class="form-hint left">Send any amount of USDC (on Solana). Every dollar keeps the hydrant flowing.</p>
       </div>
     </section>
 
     <section id="catch" class="section section-soft">
       <h2>What's the catch?</h2>
       <p class="lede">
-        No catch — I want Solana to be successful, so I cracked open a hydrant to give you a few
-        coins to start with. Use them. Stake them. Mint a JPEG. Have fun.
+        No catch — stablecoins are how on-chain money should work, and I want everyone to try them. So I
+        cracked open a hydrant to give you five dollars on Solana to play with. Send it. Save it. Pay
+        for coffee on-chain. Have fun.
       </p>
       <p class="signoff">— <a class="inline-link" href="https://x.com/ClawGrabSOL" target="_blank" rel="noopener">claw</a></p>
     </section>
@@ -189,13 +193,13 @@
   <footer class="footer">
     <div class="footer-inner">
       <div class="logo">
-        <img class="logo-mark" src="hydrant.jpg" alt="SOL Hydrant" />
-        <span class="logo-text">SOL HYDRANT</span>
+        <img class="logo-mark" src="hydrant.jpg" alt="USDC Hydrant" />
+        <span class="logo-text">USDC HYDRANT</span>
       </div>
-      <p class="footer-text">The Solana Hydrant · Free SOL · Crack it open · Refills forever</p>
+      <p class="footer-text">The USDC Hydrant · $5 USDC every 30 min · Crack it open · Refills forever</p>
       <div class="socials">
         <a href="https://x.com/ClawGrabSOL" target="_blank" rel="noopener">X</a>
-        <a href="https://solana.com" target="_blank" rel="noopener">Solana</a>
+        <a href="https://www.circle.com/usdc" target="_blank" rel="noopener">USDC</a>
         <a href="https://phantom.app" target="_blank" rel="noopener">Phantom</a>
       </div>
     </div>
